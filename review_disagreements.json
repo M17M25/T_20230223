@@ -1,0 +1,34 @@
+{
+  "review_disagreements": [
+    {
+      "review_id": "3f06fe25b4",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "NB predicts Very good mainly because the review repeats runs, arriving, hazelnut, while SVM predicts Good because average, kabob, came carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "7d77c9aed9",
+      "nb_pred": "Very bad",
+      "svm_pred": "Bad",
+      "why": "NB predicts Very bad mainly because the review repeats guy, vehicle, tip, while SVM predicts Bad because mistake, wash, impressed carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "ee56873a0d",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "NB predicts Very good mainly because the review repeats hubs, halibut, indication, while SVM predicts Excellent because appetizer, amazing, love carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "e667c86b1a",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "NB predicts Very good mainly because the review repeats brie, hearty, combination, while SVM predicts Bad because asked, groupon, customers carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "88201a1bb6",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "NB predicts Excellent mainly because the review repeats child, nurses, routine, while SVM predicts Very good because foods, second, decent carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    }
+  ]
+}

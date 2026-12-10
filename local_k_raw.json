@@ -1,0 +1,98 @@
+{
+ "k_selected_on": "train_only",
+ "n_resamples": 5,
+ "delta_cost_mean": 0.00428,
+ "delta_cost_std": 0.01068,
+ "claim": "no_difference",
+ "mean_cost_fixed": 0.41931,
+ "mean_cost_local": 0.42358,
+ "mean_k_by_zone_type": {
+  "airport": 12.542,
+  "downtown": 17.011,
+  "midtown": 28.358,
+  "new_city": 15.684,
+  "suburb": 15.814
+ },
+ "failure_case_trip_ids": [
+  127015,
+  129204,
+  128989
+ ],
+ "cases": [
+  {
+   "trip_id": 127015,
+   "zone_type": "downtown",
+   "y": 1,
+   "local_score": 0.047619047619047616,
+   "fixed_score": 0.26666666666666666,
+   "nb_ki": [
+    5,
+    10,
+    5
+   ],
+   "nb_consensus": [
+    0.0,
+    0.0,
+    0.143
+   ],
+   "nb_labels": [
+    0,
+    0,
+    0
+   ],
+   "eta": 6.9,
+   "weather": "clear",
+   "dist": 7.33
+  },
+  {
+   "trip_id": 129204,
+   "zone_type": "downtown",
+   "y": 1,
+   "local_score": 0.047619047619047616,
+   "fixed_score": 0.3,
+   "nb_ki": [
+    5,
+    5,
+    5
+   ],
+   "nb_consensus": [
+    0.143,
+    0.0,
+    0.0
+   ],
+   "nb_labels": [
+    0,
+    0,
+    0
+   ],
+   "eta": 9.3,
+   "weather": "rain",
+   "dist": 17.18
+  },
+  {
+   "trip_id": 128989,
+   "zone_type": "downtown",
+   "y": 1,
+   "local_score": 0.08333333333333333,
+   "fixed_score": 0.35,
+   "nb_ki": [
+    10,
+    5,
+    5
+   ],
+   "nb_consensus": [
+    0.25,
+    0.0,
+    0.0
+   ],
+   "nb_labels": [
+    0,
+    0,
+    0
+   ],
+   "eta": 8.0,
+   "weather": "rain",
+   "dist": 20.45
+  }
+ ]
+}

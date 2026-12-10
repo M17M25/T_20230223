@@ -1,0 +1,255 @@
+{
+  "team_id": "20230223",
+  "version": 23,
+  "self_reported_holdout_recall": 0.6334841628959276,
+  "join": {
+    "unmatched_before": 0.0807,
+    "unmatched_zones": [
+      "Helwan",
+      "Nasr City"
+    ],
+    "fix": "Mapped legacy_name to zone_name; fixed rows: 2358; unmatched after fix: 0"
+  },
+  "shift": {
+    "field": "est_fare",
+    "day_estimate": "2026-09-01"
+  },
+  "leakage": {
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "trip_rating",
+      "driver_arrival_min"
+    ],
+    "single_feature_auc": {
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "driver_arrival_min": 1.0,
+      "trip_rating": 0.8485999169192796
+    }
+  },
+  "mnar": {
+    "weather_missing_share": 0.036249743273772846,
+    "weather_missing_fail_diff": 0.012985280290258833,
+    "rating_missing_share": 0.11039227767508729,
+    "rating_missing_fail_diff": 0.04079074599539878,
+    "interpretation": "informative"
+  },
+  "confounding": {
+    "global_slope": -0.22599399283589003,
+    "within_slope": 0.5035985341831817,
+    "confounder": "pickup_zone"
+  },
+  "validation": {
+    "logistic": {
+      "auc": 0.8349738594369986,
+      "recall_at_15": 0.3755656108597285,
+      "brier": 0.127670404156638,
+      "cost": 0.3866164641451309
+    },
+    "hgb": {
+      "auc": 0.9366322166202358,
+      "recall_at_15": 0.6184012066365008,
+      "brier": 0.07001508489619519,
+      "cost": 0.22385760739346225
+    },
+    "knn_fixed": {
+      "k": 100,
+      "auc": 0.8776589261749898,
+      "recall_at_15": 0.5196078431372549,
+      "brier": 0.11848911652803638,
+      "cost": 0.3878144788635975
+    },
+    "local_k": {
+      "auc": 0.8092481862553098,
+      "recall_at_15": 0.39819004524886875,
+      "brier": 0.1352842598945995,
+      "cost": 0.44737292486736263
+    },
+    "nn": {
+      "auc": 0.9220479629327252,
+      "recall_at_15": 0.5927601809954751,
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "early_stopping": true
+    }
+  },
+  "knn_scaling": "scaled",
+  "investigation": {
+    "recall_before_fix": 0.6508972267536705,
+    "recall_after_fix": 0.6704730831973899
+  },
+  "local_k": {
+    "k_selected_on": "train_only",
+    "n_resamples": 5,
+    "delta_cost_mean": 0.00428,
+    "delta_cost_std": 0.01068,
+    "claim": "no_difference",
+    "mean_k_by_zone_type": {
+      "airport": 12.542,
+      "downtown": 17.011,
+      "midtown": 28.358,
+      "new_city": 15.684,
+      "suburb": 15.814
+    },
+    "failure_case_trip_ids": [
+      127015,
+      129204,
+      128989
+    ],
+    "failure_reasons": [
+      "Trip 127015 in a downtown zone (7.3 km, eta 6.9, weather clear) scored 0.048 with Local-k and 0.267 with the best fixed k while the request failed; its 3 nearest training points had k_i [5, 10, 5], consensus [0.0, 0.0, 0.143] and labels [0, 0, 0].",
+      "Trip 129204 in a downtown zone (17.2 km, eta 9.3, weather rain) scored 0.048 with Local-k and 0.300 with the best fixed k while the request failed; its 3 nearest training points had k_i [5, 5, 5], consensus [0.143, 0.0, 0.0] and labels [0, 0, 0].",
+      "Trip 128989 in a downtown zone (20.4 km, eta 8.0, weather rain) scored 0.083 with Local-k and 0.350 with the best fixed k while the request failed; its 3 nearest training points had k_i [10, 5, 5], consensus [0.25, 0.0, 0.0] and labels [0, 0, 0]."
+    ]
+  },
+  "segment_interpretations": {
+    "0": "High-volume segment: 1,785 customers (33.2% of the base) with 95.7 EGP mean fare, 9.5 requests on average, 6.9% night trips, 57.2% cash payments and a 22.1% failure rate.",
+    "1": "Night-heavy segment: 893 customers (16.6% of the base) with 84.7 EGP mean fare, 4.1 requests on average, 85.0% night trips, 54.2% cash payments and a 27.9% failure rate.",
+    "2": "Cash-heavy segment: 1,241 customers (23.1% of the base) with 94.4 EGP mean fare, 2.6 requests on average, 5.2% night trips, 85.2% cash payments and a 20.9% failure rate.",
+    "3": "Cash-light segment: 851 customers (15.8% of the base) with 97.4 EGP mean fare, 2.6 requests on average, 8.7% night trips, 7.7% cash payments and a 18.8% failure rate.",
+    "4": "Premium-fare segment: 607 customers (11.3% of the base) with 185.1 EGP mean fare, 5.2 requests on average, 18.6% night trips, 21.8% cash payments and a 14.5% failure rate."
+  },
+  "review_disagreements": [
+    {
+      "review_id": "3f06fe25b4",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "NB predicts Very good mainly because the review repeats runs, arriving, hazelnut, while SVM predicts Good because average, kabob, came carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "7d77c9aed9",
+      "nb_pred": "Very bad",
+      "svm_pred": "Bad",
+      "why": "NB predicts Very bad mainly because the review repeats guy, vehicle, tip, while SVM predicts Bad because mistake, wash, impressed carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "ee56873a0d",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "NB predicts Very good mainly because the review repeats hubs, halibut, indication, while SVM predicts Excellent because appetizer, amazing, love carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "e667c86b1a",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "NB predicts Very good mainly because the review repeats brie, hearty, combination, while SVM predicts Bad because asked, groupon, customers carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    },
+    {
+      "review_id": "88201a1bb6",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "NB predicts Excellent mainly because the review repeats child, nurses, routine, while SVM predicts Very good because foods, second, decent carry stronger weight in its decision boundary, so the two models read the same wording differently."
+    }
+  ],
+  "nn_scaling": {
+    "auc_scaled": 0.9220479629327252,
+    "auc_unscaled": 0.9203962506649089
+  },
+  "nn_decision": "do_not_deploy",
+  "segmentation": {
+    "method": "kmeans",
+    "k": 5,
+    "features": [
+      "log_trips",
+      "mean_fare",
+      "night_share",
+      "cash_share"
+    ],
+    "scaled": true,
+    "silhouette": 0.316900303790574,
+    "stability_ari": 1.0,
+    "stability_method": "mean ARI between 5 random seeds"
+  },
+  "decision": {
+    "rules_version": "V4",
+    "policy_name": "cost_penalised_benefit_rank (lambda=0.25)",
+    "public_holdout": {
+      "n_requests": 2810,
+      "capacity": 421,
+      "budget": 8430.0,
+      "n_actions": 421,
+      "total_cost": 8000,
+      "est_benefit": {
+        "no_action": 0.0,
+        "top_risk_contact": 3501.61,
+        "cost_aware": 8732.7,
+        "proposed": 9064.0
+      }
+    },
+    "segments_analysis": {
+      "validation": "recent_labelled (validation split; train on trips)",
+      "policy_without_segments_sim": 8704.0,
+      "policy_with_segments_sim": 8212.0,
+      "difference": -492.0,
+      "difference_std": 235.4575655275578,
+      "claim": "hurts",
+      "explanation": "Comparing the proposed policy with segment-averaged loss against the same policy without segments on validation data shows whether customer clusters change decisions. Cluster labels are arbitrary, so no gain is expected unless clusters capture loss differences.",
+      "segment_table": [
+        {
+          "cluster": -1,
+          "n_requests": 107,
+          "mean_est_loss": 51.401869158878505,
+          "share_actioned": 0.009345794392523364
+        },
+        {
+          "cluster": 0,
+          "n_requests": 1439,
+          "mean_est_loss": 141.85545517720638,
+          "share_actioned": 0.18068102849200834
+        },
+        {
+          "cluster": 1,
+          "n_requests": 322,
+          "mean_est_loss": 88.72670807453416,
+          "share_actioned": 0.16770186335403728
+        },
+        {
+          "cluster": 2,
+          "n_requests": 390,
+          "mean_est_loss": 78.15384615384616,
+          "share_actioned": 0.12564102564102564
+        },
+        {
+          "cluster": 3,
+          "n_requests": 262,
+          "mean_est_loss": 79.77099236641222,
+          "share_actioned": 0.11450381679389313
+        },
+        {
+          "cluster": 4,
+          "n_requests": 290,
+          "mean_est_loss": 127.6896551724138,
+          "share_actioned": 0.09310344827586207
+        }
+      ]
+    },
+    "calibration": {
+      "method": "isotonic",
+      "split": "validation first half for fitting, second half for scoring",
+      "brier_before": 0.07549277142870793,
+      "brier_after": 0.0693509640409065
+    },
+    "uncertainty": {
+      "metric": "recall_at_15",
+      "point": 0.6704730831973899,
+      "ci_low": 0.6406453822965196,
+      "ci_high": 0.7041835361228915,
+      "method": "bootstrap",
+      "n_resamples": 1000
+    },
+    "error_by_group": {
+      "group": "pickup_zone_type",
+      "miss_rate": {
+        "airport": 0.07407407407407407,
+        "downtown": 0.35294117647058826,
+        "midtown": 0.8278145695364238,
+        "new_city": 0.08379888268156424,
+        "suburb": 0.09
+      },
+      "worst_group": "midtown"
+    }
+  }
+}
