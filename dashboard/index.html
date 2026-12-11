@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CairoGo Operations Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f5f7fb; color: #172033; }
+    .warning { background: #fff4ce; border: 1px solid #e3c269; padding: 12px; border-radius: 6px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+    .card { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px #ccd3df; }
+    .value { font-size: 28px; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { padding: 8px 10px; border: 1px solid #dde3ed; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>CairoGo Operations - risk and recommended actions</h1>
+  <div class="warning">All money figures are ESTIMATES under the published decision assumptions (simulated, not observed profit).</div>
+  <div class="cards">
+    <div class="card"><div>Requests</div><div class="value" id="requests"></div></div>
+    <div class="card"><div>Actions / capacity</div><div class="value" id="actions"></div></div>
+    <div class="card"><div>Budget used (EGP)</div><div class="value" id="cost"></div></div>
+    <div class="card"><div>Estimated benefit (EGP)</div><div class="value" id="benefit"></div></div>
+  </div>
+  <h2>Recommended actions</h2>
+  <table>
+    <thead><tr><th>Action</th><th>Count</th></tr></thead>
+    <tbody id="action-table"></tbody>
+  </table>
+  <h2>Recommendation</h2>
+  <p>Deploy the cost-penalised benefit-rank policy within the published capacity and budget constraints.</p>
+  <script>
+    fetch("summary.json").then(r => r.json()).then(s => {
+      document.getElementById("requests").textContent = s.n_requests;
+      document.getElementById("actions").textContent = s.n_actions + " / " + s.capacity;
+      document.getElementById("cost").textContent = s.total_cost.toLocaleString() + " / " + s.budget.toLocaleString();
+      document.getElementById("benefit").textContent = s.est_benefit_total.toLocaleString();
+      const table = document.getElementById("action-table");
+      for (const [action, count] of Object.entries(s.actions_by_type)) {
+        const row = table.insertRow();
+        row.insertCell().textContent = action;
+        row.insertCell().textContent = count;
+      }
+    });
+  </script>
+</body>
+</html>

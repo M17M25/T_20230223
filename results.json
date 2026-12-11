@@ -1,7 +1,7 @@
 {
   "team_id": "20230223",
   "version": 23,
-  "self_reported_holdout_recall": 0.6334841628959276,
+  "self_reported_holdout_recall": 0.6342383107088989,
   "join": {
     "unmatched_before": 0.0807,
     "unmatched_zones": [
@@ -36,22 +36,22 @@
     "interpretation": "informative"
   },
   "confounding": {
-    "global_slope": -0.22599399283589003,
+    "global_slope": -0.22599399283588406,
     "within_slope": 0.5035985341831817,
     "confounder": "pickup_zone"
   },
   "validation": {
     "logistic": {
-      "auc": 0.8349738594369986,
+      "auc": 0.8349566627965878,
       "recall_at_15": 0.3755656108597285,
-      "brier": 0.127670404156638,
+      "brier": 0.12767645408923,
       "cost": 0.3866164641451309
     },
     "hgb": {
-      "auc": 0.9366322166202358,
-      "recall_at_15": 0.6184012066365008,
-      "brier": 0.07001508489619519,
-      "cost": 0.22385760739346225
+      "auc": 0.9373871992215765,
+      "recall_at_15": 0.6191553544494721,
+      "brier": 0.069648338351988,
+      "cost": 0.21923669347937702
     },
     "knn_fixed": {
       "k": 100,
@@ -67,8 +67,8 @@
       "cost": 0.44737292486736263
     },
     "nn": {
-      "auc": 0.9220479629327252,
-      "recall_at_15": 0.5927601809954751,
+      "auc": 0.921950459651172,
+      "recall_at_15": 0.5942684766214178,
       "hidden_layers": [
         32,
         16
@@ -78,7 +78,7 @@
   },
   "knn_scaling": "scaled",
   "investigation": {
-    "recall_before_fix": 0.6508972267536705,
+    "recall_before_fix": 0.6492659053833605,
     "recall_after_fix": 0.6704730831973899
   },
   "local_k": {
@@ -145,8 +145,8 @@
     }
   ],
   "nn_scaling": {
-    "auc_scaled": 0.9220479629327252,
-    "auc_unscaled": 0.9203962506649089
+    "auc_scaled": 0.921950459651172,
+    "auc_unscaled": 0.8954875013815748
   },
   "nn_decision": "do_not_deploy",
   "segmentation": {
@@ -229,8 +229,8 @@
     "calibration": {
       "method": "isotonic",
       "split": "validation first half for fitting, second half for scoring",
-      "brier_before": 0.07549277142870793,
-      "brier_after": 0.0693509640409065
+      "brier_before": 0.06131386196575344,
+      "brier_after": 0.06007011242589901
     },
     "uncertainty": {
       "metric": "recall_at_15",

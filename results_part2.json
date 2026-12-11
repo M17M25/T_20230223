@@ -8,21 +8,21 @@
       "capacity": 421,
       "budget": 8430.0,
       "n_actions": 421,
-      "total_cost": 8000,
+      "total_cost": 8005,
       "est_benefit": {
         "no_action": 0.0,
-        "top_risk_contact": 3501.61,
-        "cost_aware": 8732.7,
-        "proposed": 9064.0
+        "top_risk_contact": 3506.87,
+        "cost_aware": 8716.44,
+        "proposed": 9049.29
       }
     },
     "segments_analysis": {
       "validation": "recent_labelled (validation split; train on trips)",
-      "policy_without_segments_sim": 8704.0,
-      "policy_with_segments_sim": 8212.0,
-      "difference": -492.0,
-      "difference_std": 235.4575655275578,
-      "claim": "hurts",
+      "policy_without_segments_sim": 8621.0,
+      "policy_with_segments_sim": 8174.5,
+      "difference": -446.5,
+      "difference_std": 236.79993227812997,
+      "claim": "no_difference",
       "explanation": "Comparing the proposed policy with segment-averaged loss against the same policy without segments on validation data shows whether customer clusters change decisions. Cluster labels are arbitrary, so no gain is expected unless clusters capture loss differences.",
       "segment_table": [
         {
@@ -41,13 +41,13 @@
           "cluster": 1,
           "n_requests": 322,
           "mean_est_loss": 88.72670807453416,
-          "share_actioned": 0.16770186335403728
+          "share_actioned": 0.16149068322981366
         },
         {
           "cluster": 2,
           "n_requests": 390,
           "mean_est_loss": 78.15384615384616,
-          "share_actioned": 0.12564102564102564
+          "share_actioned": 0.1282051282051282
         },
         {
           "cluster": 3,
@@ -59,21 +59,21 @@
           "cluster": 4,
           "n_requests": 290,
           "mean_est_loss": 127.6896551724138,
-          "share_actioned": 0.09310344827586207
+          "share_actioned": 0.09655172413793103
         }
       ]
     },
     "calibration": {
       "method": "isotonic",
       "split": "validation first half for fitting, second half for scoring",
-      "brier_before": 0.07549277142870793,
-      "brier_after": 0.0693509640409065
+      "brier_before": 0.075368313885782,
+      "brier_after": 0.0696778700863611
     },
     "uncertainty": {
       "metric": "recall_at_15",
       "point": 0.6704730831973899,
-      "ci_low": 0.6406453822965196,
-      "ci_high": 0.7041835361228915,
+      "ci_low": 0.6404212962962963,
+      "ci_high": 0.7038285739221997,
       "method": "bootstrap",
       "n_resamples": 1000
     },
@@ -101,7 +101,7 @@
       }
     },
     "top_risk_contact": {
-      "est_benefit": 3501.61,
+      "est_benefit": 3506.87,
       "n_actions": 421,
       "total_cost": 2105,
       "by_action": {
@@ -111,7 +111,7 @@
       }
     },
     "cost_aware": {
-      "est_benefit": 8732.7,
+      "est_benefit": 8716.44,
       "n_actions": 303,
       "total_cost": 8430,
       "by_action": {
@@ -121,34 +121,34 @@
       }
     },
     "proposed": {
-      "est_benefit": 9064.0,
+      "est_benefit": 9049.29,
       "n_actions": 421,
-      "total_cost": 8000,
+      "total_cost": 8005,
       "by_action": {
-        "CONTACT_CUSTOMER": 124,
-        "REASSIGN_DRIVER": 102,
-        "OFFER_INCENTIVE": 195
+        "CONTACT_CUSTOMER": 122,
+        "REASSIGN_DRIVER": 105,
+        "OFFER_INCENTIVE": 194
       }
     }
   },
   "per_action_benefit": {
     "CONTACT_CUSTOMER": {
       "eligible": 2810,
-      "positive_benefit": 585,
+      "positive_benefit": 590,
       "mean_benefit_eligible": -1.631,
-      "max_benefit": 24.26
+      "max_benefit": 24.17
     },
     "REASSIGN_DRIVER": {
       "eligible": 2315,
-      "positive_benefit": 319,
-      "mean_benefit_eligible": -8.437,
-      "max_benefit": 51.25
+      "positive_benefit": 323,
+      "mean_benefit_eligible": -8.432,
+      "max_benefit": 51.44
     },
     "OFFER_INCENTIVE": {
       "eligible": 2810,
-      "positive_benefit": 404,
+      "positive_benefit": 397,
       "mean_benefit_eligible": -17.648,
-      "max_benefit": 77.3
+      "max_benefit": 76.94
     }
   }
 }
